@@ -1,0 +1,180 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+/* FundHero Design System - Crowdfunding Theme */
+
+:root {
+  /* Visual Palette extracted from mockups: Light theme with vibrant green */
+  --brand-green: #7ED321;         /* Main CTA / Brand green */
+  --brand-green-hover: #67B00F;   /* Hover state for primary buttons */
+  --brand-green-light: #EAF6DC;   /* Muted backgrounds and badges */
+  --brand-green-dark: #3E7307;    /* High contrast text on green bg */
+  
+  --dark-navy: #091D2C;           /* High emphasis text and headings */
+  --slate-gray: #5E717E;          /* Body copy and secondary text */
+  --light-gray: #F3F5F6;          /* Muted buttons / inactive tab fills */
+  --border-color: #E5E9EB;        /* Thin card borders */
+  
+  /* Core Semantic mappings */
+  --background: #F8FAF8;          /* Soft light gray-green page background */
+  --foreground: var(--dark-navy);
+  --card-background: #FFFFFF;     /* White container cards */
+  --border: var(--border-color);
+  --muted: var(--light-gray);
+  --muted-foreground: var(--slate-gray);
+  
+  --success: #10B981;
+  --warning: #F59E0B;
+  --danger: #EF4444;
+
+  --container-max: 1280px;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card-background);
+  --color-border: var(--border);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  
+  --color-brand-green: var(--brand-green);
+  --color-brand-green-hover: var(--brand-green-hover);
+  --color-brand-green-light: var(--brand-green-light);
+  --color-brand-green-dark: var(--brand-green-dark);
+  --color-dark-navy: var(--dark-navy);
+  --color-slate-gray: var(--slate-gray);
+  --color-light-gray: var(--light-gray);
+  
+  --font-sans: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+}
+
+/* Custom Base resets */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Card classes matching the mockup */
+.card-hero {
+  background: var(--card-background);
+  border-radius: 1.5rem;
+  border: 1px solid var(--border);
+  box-shadow: 0 10px 30px -10px rgba(9, 29, 44, 0.06);
+}
+
+.shadow-premium {
+  box-shadow: 0 4px 20px -2px rgba(9, 29, 44, 0.04), 0 2px 6px -1px rgba(9, 29, 44, 0.02);
+}
+
+.shadow-card-hover {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.shadow-card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px -12px rgba(9, 29, 44, 0.08);
+  border-color: rgba(126, 211, 33, 0.3);
+}
+
+/* Buttons */
+.btn-hero {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  border-radius: 0.75rem;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+}
+
+.btn-hero-primary {
+  background: var(--brand-green);
+  color: var(--dark-navy);
+}
+
+.btn-hero-primary:hover {
+  background: var(--brand-green-hover);
+  transform: translateY(-1px);
+}
+
+/* Animations */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-float-slow {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-float-medium {
+  animation: float 4.5s ease-in-out infinite;
+}
+
+.animate-float-fast {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(94, 113, 126, 0.2);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(94, 113, 126, 0.4);
+}
+
+/* Muted dot/pulse indicator */
+.pulse-green {
+  position: relative;
+}
+
+.pulse-green::after {
+  content: '';
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--brand-green);
+  top: 0;
+  right: 0;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(126, 211, 33, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 6px rgba(126, 211, 33, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(126, 211, 33, 0);
+  }
+}
